@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aplikasi Catatan Keuangan Cloud</title>
     
+    <!-- Menghubungkan ke file CSS terpisah -->
+    <link rel="stylesheet" href="style.css">
+
     <!-- Firebase SDK (Modular) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Konfigurasi Firebase Anda
         const firebaseConfig = {
             apiKey: "AIzaSyBiJItGlaFDXG4W-n7-UgQPuzEYpxQt3Lc",
             authDomain: "catatan-keuangan-saya-8546b.firebaseapp.com",
@@ -21,188 +23,23 @@
             measurementId: "G-XH2BMJXJ0Y"
         };
 
-        // Inisialisasi Firebase
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Ekspor ke variabel global agar fungsi biasa bisa mengaksesnya
         window.db = db;
         window.doc = doc;
         window.getDoc = getDoc;
         window.setDoc = setDoc;
 
-        // Muat data password dari cloud saat pertama kali halaman dimuat
         window.onloadPasswordCloud();
     </script>
-
-    <style>
-        :root {
-            --primary-color: #4f46e5;
-            --success-color: #10b981;
-            --danger-color: #ef4444;
-            --bg-color: #f3f4f6;
-            --card-bg: #ffffff;
-            --text-color: #1f2937;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        h1 {
-            text-align: center;
-            color: var(--primary-color);
-            margin-bottom: 25px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-        }
-
-        .card h2 {
-            margin-top: 0;
-            font-size: 1.25rem;
-            border-bottom: 2px solid var(--bg-color);
-            padding-bottom: 10px;
-            color: #374151;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-
-        button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 1rem;
-            cursor: pointer;
-            width: 100%;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
-
-        button:hover {
-            opacity: 0.9;
-        }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .summary-box {
-            background: #f9fafb;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .summary-box.success { border-left-color: var(--success-color); }
-        .summary-box.danger { border-left-color: var(--danger-color); }
-        .summary-box.info { border-left-color: #2563eb; background: #eff6ff; }
-        .summary-box.warning { border-left-color: #d97706; background: #fffbeb; }
-        .summary-box.purple { border-left-color: #8b5cf6; background: #f5f3ff; }
-
-        .summary-box h3 {
-            margin: 0 0 5px 0;
-            font-size: 0.85rem;
-            color: #6b7280;
-        }
-
-        .summary-box p {
-            margin: 0;
-            font-size: 1.15rem;
-            font-weight: bold;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        th, td {
-            padding: 10px;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
-            font-size: 0.95rem;
-        }
-
-        th {
-            background-color: #f9fafb;
-        }
-
-        .btn-delete {
-            background-color: var(--danger-color);
-            padding: 5px 10px;
-            font-size: 0.85rem;
-            width: auto;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .login-container {
-            max-width: 400px;
-            margin: 80px auto;
-        }
-
-        .error-msg {
-            color: var(--danger-color);
-            font-size: 0.85rem;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .action-row {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-    </style>
 </head>
 <body>
 
     <!-- HALAMAN LOGIN -->
     <div id="loginPage" class="container login-container">
         <div class="card">
-            <h2>Login Keuangan Cloud</h2>
+            <h2>LOGIN MY ASET</h2>
             <div class="form-group">
                 <label for="username">Username:</label>
                 <input type="text" id="username" placeholder="Masukkan username">
@@ -213,23 +50,18 @@
             </div>
             <div id="errorMsg" class="error-msg">Username atau password salah!</div>
             <button onclick="prosesLogin()" style="margin-top: 10px;">Masuk</button>
-            <p style="text-align: center; font-size: 0.8rem; color: #6b7280; margin-top: 15px;">
-                
-            </p>
         </div>
     </div>
 
     <!-- HALAMAN UTAMA APLIKASI KEUANGAN -->
-    <div id="appPage" class="container hidden">
-        <h1>CATATAN KEUANGAN SELAMA BEKERJA DI MALAYSIA  (Sinkron Otomatis & KURS MANUAL)</h1>
+    <div id="appPage" class="container hidden" style="display: none;">
+        <h1>CATATAN KEUANGAN SELAMA BEKERJA DI MALAYSIA & kurs manual</h1>
 
-        <!-- Pengaturan Saldo Awal & Pendapatan -->
         <div class="card">
-            <h2>Pengaturan Saldo Awal, Pendapatan & Kurs</h2>
+            <h2>MY ASET</h2>
             <div class="form-group">
                 <label for="saldoAwal">Saldo Awal / Uang Cash / Harta Lama (IDR):</label>
                 <input type="text" id="saldoAwal" placeholder="Contoh: 10.000.000" oninput="formatInputAngka(this); hitungKeuangan()">
-                <small style="color: #6b7280; font-size: 0.8rem;">Opsional: Masukkan total tabungan/cash lama Anda agar tergabung di total tabungan.</small>
             </div>
             <div class="form-group">
                 <label for="kurs">Kurs Hari Ini (1 MYR ke IDR):</label>
@@ -245,9 +77,8 @@
             </div>
         </div>
 
-        <!-- Tambah Pengeluaran (Opsional) -->
         <div class="card">
-            <h2>Tambah Pengeluaran Bulan Ini (Opsional - Bisa Dikosongkan)</h2>
+            <h2>Tambah Pengeluaran Bulan Ini (Opsional)</h2>
             <div class="form-group">
                 <label for="tanggalPengeluaran">Tanggal Transaksi:</label>
                 <input type="date" id="tanggalPengeluaran">
@@ -265,16 +96,14 @@
             </div>
             <div class="form-group">
                 <label for="jumlahPengeluaran">Jumlah Nominal:</label>
-                <input type="text" id="jumlahPengeluaran" placeholder="Contoh: 1.500.000 atau 500" oninput="formatInputAngka(this)">
+                <input type="text" id="jumlahPengeluaran" placeholder="Contoh: 500" oninput="formatInputAngka(this)">
             </div>
             <button type="button" onclick="tambahPengeluaran()">Tambah Pengeluaran ke Daftar</button>
         </div>
 
-        <!-- Ringkasan Keuangan -->
         <div class="card">
             <h2>Ringkasan Keuangan & Akumulasi Keseluruhan</h2>
             <div class="summary-grid">
-                <!-- Bulan Ini -->
                 <div class="summary-box">
                     <h3>Pendapatan Bulan Ini</h3>
                     <p id="totalPendapatan">Rp 0</p>
@@ -287,8 +116,6 @@
                     <h3>Sisa Saldo Bulan Ini</h3>
                     <p id="sisaSaldo">Rp 0</p>
                 </div>
-
-                <!-- Akumulasi Permanen -->
                 <div class="summary-box info">
                     <h3>Akumulasi Total Tabungan / Harta</h3>
                     <p id="totalTabunganPermanen" style="color: #1d4ed8;">Rp 0</p>
@@ -305,7 +132,6 @@
                     <h3>Akumulasi Total Pengeluaran (IDR)</h3>
                     <p id="akumulasiPengeluaran" style="color: #b91c1c;">Rp 0</p>
                 </div>
-                <!-- Akumulasi Pemakaian Ringgit Murni -->
                 <div class="summary-box purple">
                     <h3>Akumulasi Pemakaian Ringgit (MYR)</h3>
                     <p id="akumulasiPengeluaranMYR" style="color: #7c3aed;">RM 0.00</p>
@@ -330,310 +156,430 @@
                 </tbody>
             </table>
 
+            <!-- TABEL RIWAYAT PEMASUKAN & KURS CLOUD -->
+            <h3 style="margin-top: 30px;">Riwayat Pemasukan & Kurs (Cloud)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bulan / Sesi Simpan</th>
+                        <th>Kurs</th>
+                        <th>Gaji (MYR)</th>
+                        <th>Bonus (MYR)</th>
+                        <th>Total Pendapatan (IDR)</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelRiwayatPemasukanCloud">
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #6b7280;">Memuat riwayat pemasukan...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- TABEL RIWAYAT PENGELUARAN PERMANEN CLOUD -->
+            <h3 style="margin-top: 30px;">Riwayat Pengeluaran Permanen (Cloud)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Jumlah Asli</th>
+                        <th>Jumlah (IDR)</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelRiwayatCloud">
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #6b7280;">Memuat riwayat pengeluaran...</td>
+                    </tr>
+                </tbody>
+            </table>
+
             <div class="action-row">
                 <button onclick="simpanBulanIni()" style="background-color: var(--success-color);">Simpan & Sinkronkan ke Cloud</button>
-                <button onclick="gantiPassword()" style="background-color: #2563eb; width: 150px;" title="Ubah password akun">Ganti Password</button>
-                <button onclick="resetDataPermanen()" style="background-color: #6b7280; width: 150px;" title="Reset semua data akumulasi">Reset Cloud</button>
+                <button onclick="gantiPassword()" style="background-color: #2563eb; width: 150px;">Ganti Password</button>
+                <button onclick="resetDataPermanen()" style="background-color: #6b7280; width: 150px;">Reset Cloud</button>
                 <button onclick="logout()" style="background-color: var(--danger-color); width: 110px;">Logout</button>
             </div>
         </div>
     </div>
 
-<script>
-    const USER_DEFAULT = "hanisaputri";
-    let passwordAktif = "12345"; // Default awal, nanti diperbarui dari Cloud
+    <script>
+        const USER_DEFAULT = "hanisaputri";
+        let passwordAktif = "12345"; 
 
-    let listPengeluaran = [];
-    
-    let saldoAwalIDR = 0;
-    let akumulasiTabungan = 0;
-    let akumulasiGajiIDR = 0;
-    let akumulasiBonusIDR = 0;
-    let akumulasiPengeluaranIDR = 0;
-    let akumulasiPengeluaranMYR = 0;
+        let listPengeluaran = [];
+        let listRiwayatCloud = []; // Riwayat pengeluaran permanen
+        let listRiwayatPemasukanCloud = []; // Riwayat pemasukan & kurs permanen
+        let saldoAwalIDR = 0;
+        let akumulasiTabungan = 0;
+        let akumulasiGajiIDR = 0;
+        let akumulasiBonusIDR = 0;
+        let akumulasiPengeluaranIDR = 0;
+        let akumulasiPengeluaranMYR = 0;
 
-    document.getElementById('tanggalPengeluaran').valueAsDate = new Date();
+        document.getElementById('tanggalPengeluaran').valueAsDate = new Date();
 
-    function formatRupiah(angka) {
-        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
-    }
-
-    function formatRinggit(angka) {
-        return new Intl.NumberFormat('ms-MY', { style: 'currency', currency: 'MYR', minimumFractionDigits: 2 }).format(angka);
-    }
-
-    function formatInputAngka(input) {
-        let value = input.value.replace(/\D/g, '');
-        if (value !== '') {
-            input.value = new Intl.NumberFormat('id-ID').format(value);
-        } else {
-            input.value = '';
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
         }
-    }
 
-    function parseAngka(id) {
-        let val = document.getElementById(id).value;
-        if (!val) return 0;
-        return parseFloat(val.replace(/\./g, '')) || 0;
-    }
+        function formatRinggit(angka) {
+            return new Intl.NumberFormat('ms-MY', { style: 'currency', currency: 'MYR', minimumFractionDigits: 2 }).format(angka);
+        }
 
-    async function onloadPasswordCloud() {
-        try {
-            if (!window.db) return;
-            const docRef = window.doc(window.db, "keuangan", "data_user");
-            const docSnap = await window.getDoc(docRef);
-            if (docSnap.exists()) {
-                const data = docSnap.data();
-                if (data.passwordCustom) {
-                    passwordAktif = data.passwordCustom;
-                }
+        function formatInputAngka(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value !== '') {
+                input.value = new Intl.NumberFormat('id-ID').format(value);
+            } else {
+                input.value = '';
             }
-        } catch (e) {
-            console.log("Gagal memuat password dari cloud:", e);
         }
-    }
 
-    async function onloadDataCloud() {
-        try {
-            if (!window.db) return;
-            const docRef = window.doc(window.db, "keuangan", "data_user");
-            const docSnap = await window.getDoc(docRef);
-            if (docSnap.exists()) {
-                const data = docSnap.data();
-                saldoAwalIDR = data.saldoAwal || 0;
-                akumulasiTabungan = data.tabungan || 0;
-                akumulasiGajiIDR = data.gaji || 0;
-                akumulasiBonusIDR = data.bonus || 0;
-                akumulasiPengeluaranIDR = data.pengeluaran || 0;
-                akumulasiPengeluaranMYR = data.pengeluaranMYR || 0;
-                if (data.passwordCustom) {
-                    passwordAktif = data.passwordCustom;
+        function parseAngka(id) {
+            let val = document.getElementById(id).value;
+            if (!val) return 0;
+            return parseFloat(val.replace(/\./g, '')) || 0;
+        }
+
+        async function onloadPasswordCloud() {
+            try {
+                if (!window.db) return;
+                const docRef = window.doc(window.db, "keuangan", "data_user");
+                const docSnap = await window.getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data.passwordCustom) passwordAktif = data.passwordCustom;
                 }
+            } catch (e) {
+                console.log("Gagal memuat password dari cloud:", e);
+            }
+        }
 
-                if (saldoAwalIDR > 0) {
-                    document.getElementById('saldoAwal').value = new Intl.NumberFormat('id-ID').format(saldoAwalIDR);
+        async function onloadDataCloud() {
+            try {
+                if (!window.db) return;
+                const docRef = window.doc(window.db, "keuangan", "data_user");
+                const docSnap = await window.getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    saldoAwalIDR = data.saldoAwal || 0;
+                    akumulasiTabungan = data.tabungan || 0;
+                    akumulasiGajiIDR = data.gaji || 0;
+                    akumulasiBonusIDR = data.bonus || 0;
+                    akumulasiPengeluaranIDR = data.pengeluaran || 0;
+                    akumulasiPengeluaranMYR = data.pengeluaranMYR || 0;
+                    listRiwayatCloud = data.riwayatPengeluaran || [];
+                    listRiwayatPemasukanCloud = data.riwayatPemasukan || [];
+                    if (data.passwordCustom) passwordAktif = data.passwordCustom;
+
+                    if (saldoAwalIDR > 0) {
+                        document.getElementById('saldoAwal').value = new Intl.NumberFormat('id-ID').format(saldoAwalIDR);
+                    }
+                    hitungKeuangan();
+                    tampilkanRiwayatCloud();
+                    tampilkanRiwayatPemasukanCloud();
                 }
-                hitungKeuangan();
+            } catch (e) {
+                console.log("Gagal memuat data cloud:", e);
             }
-        } catch (e) {
-            console.log("Gagal memuat data cloud:", e);
-        }
-    }
-
-    async function simpanKeCloud() {
-        try {
-            const docRef = window.doc(window.db, "keuangan", "data_user");
-            await window.setDoc(docRef, {
-                saldoAwal: saldoAwalIDR,
-                tabungan: akumulasiTabungan,
-                gaji: akumulasiGajiIDR,
-                bonus: akumulasiBonusIDR,
-                pengeluaran: akumulasiPengeluaranIDR,
-                pengeluaranMYR: akumulasiPengeluaranMYR,
-                passwordCustom: passwordAktif
-            }, { merge: true });
-        } catch (e) {
-            alert("Gagal menyimpan ke cloud: " + e.message);
-        }
-    }
-
-    function prosesLogin() {
-        const u = document.getElementById('username').value;
-        const p = document.getElementById('password').value;
-        const err = document.getElementById('errorMsg');
-
-        if (u === USER_DEFAULT && p === passwordAktif) {
-            document.getElementById('loginPage').classList.add('hidden');
-            document.getElementById('appPage').classList.remove('hidden');
-            onloadDataCloud();
-        } else {
-            err.style.display = 'block';
-        }
-    }
-
-    function logout() {
-        document.getElementById('appPage').classList.add('hidden');
-        document.getElementById('loginPage').classList.remove('hidden');
-        document.getElementById('username').value = '';
-        document.getElementById('password').value = '';
-        document.getElementById('errorMsg').style.display = 'none';
-    }
-
-    async function gantiPassword() {
-        const passwordLama = prompt("Masukkan Password Lama Anda:");
-        if (passwordLama === null) return;
-
-        if (passwordLama !== passwordAktif) {
-            alert("Password lama yang Anda masukkan salah!");
-            return;
         }
 
-        const passwordBaru = prompt("Masukkan Password Baru:");
-        if (passwordBaru === null || passwordBaru.trim() === "") return;
-
-        const konfirmasiPasswordBaru = prompt("Konfirmasi Password Baru (ketik ulang):");
-        if (passwordBaru !== konfirmasiPasswordBaru) {
-            alert("Konfirmasi password baru tidak cocok. Gagal mengubah password.");
-            return;
-        }
-
-        passwordAktif = passwordBaru;
-        await simpanKeCloud();
-        alert("Password berhasil diubah dan disimpan secara aman ke Cloud!");
-    }
-
-    function tambahPengeluaran() {
-        const tanggal = document.getElementById('tanggalPengeluaran').value;
-        const nama = document.getElementById('namaPengeluaran').value;
-        const mataUang = document.getElementById('mataUang').value;
-        let jumlah = parseAngka('jumlahPengeluaran');
-        const kurs = parseAngka('kurs');
-
-        if (!nama || jumlah <= 0) {
-            alert('Form pengeluaran kosong atau belum lengkap. Jika tidak ada pengeluaran, bagian ini bisa diabaikan begitu saja.');
-            return;
-        }
-
-        let jumlahIDR = jumlah;
-        let jumlahMYR = 0;
-
-        if (mataUang === 'MYR') {
-            jumlahMYR = jumlah; 
-            jumlahIDR = jumlah * kurs;
-        } else {
-            jumlahMYR = 0; 
-        }
-
-        listPengeluaran.push({ 
-            id: Date.now(), 
-            tanggal: tanggal, 
-            nama: nama, 
-            mataUang: mataUang,
-            jumlahAsli: jumlah,
-            jumlahIDR: jumlahIDR,
-            jumlahMYR: jumlahMYR 
-        });
-
-        document.getElementById('namaPengeluaran').value = '';
-        document.getElementById('jumlahPengeluaran').value = '';
-        
-        hitungKeuangan();
-    }
-
-    function hapusPengeluaran(id) {
-        listPengeluaran = listPengeluaran.filter(item => item.id !== id);
-        hitungKeuangan();
-    }
-
-    function hitungKeuangan() {
-        saldoAwalIDR = parseAngka('saldoAwal');
-        const kurs = parseAngka('kurs');
-        const gajiMYR = parseAngka('gaji');
-        const bonusMYR = parseAngka('bonus');
-        
-        const gajiIDR = gajiMYR * kurs;
-        const bonusIDR = bonusMYR * kurs;
-        const totalPendapatanIDR = gajiIDR + bonusIDR;
-
-        const totalPengeluaranIDR = listPengeluaran.reduce((sum, item) => sum + item.jumlahIDR, 0);
-        const sisaSaldoIDR = totalPendapatanIDR - totalPengeluaranIDR;
-
-        document.getElementById('totalPendapatan').innerText = formatRupiah(totalPendapatanIDR);
-        document.getElementById('totalPengeluaran').innerText = formatRupiah(totalPengeluaranIDR);
-        document.getElementById('sisaSaldo').innerText = formatRupiah(sisaSaldoIDR);
-
-        const totalKeseluruhanTabungan = saldoAwalIDR + akumulasiTabungan;
-
-        document.getElementById('totalTabunganPermanen').innerText = formatRupiah(totalKeseluruhanTabungan);
-        document.getElementById('akumulasiGaji').innerText = formatRupiah(akumulasiGajiIDR);
-        document.getElementById('akumulasiBonus').innerText = formatRupiah(akumulasiBonusIDR);
-        document.getElementById('akumulasiPengeluaran').innerText = formatRupiah(akumulasiPengeluaranIDR);
-        document.getElementById('akumulasiPengeluaranMYR').innerText = formatRinggit(akumulasiPengeluaranMYR);
-
-        const boxSaldo = document.getElementById('boxSaldo');
-        if (sisaSaldoIDR < 0) {
-            boxSaldo.className = "summary-box danger";
-        } else {
-            boxSaldo.className = "summary-box success";
-        }
-
-        const tbody = document.getElementById('tabelPengeluaran');
-        tbody.innerHTML = '';
-
-        if (listPengeluaran.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #6b7280;">Tidak ada pengeluaran bulan ini (Aman).</td></tr>`;
-            return;
-        }
-
-        listPengeluaran.forEach(item => {
-            const tr = document.createElement('tr');
-            let teksJumlahAsli = item.mataUang === 'MYR' ? formatRinggit(item.jumlahAsli) : formatRupiah(item.jumlahAsli);
-            tr.innerHTML = `
-                <td>${item.tanggal}</td>
-                <td>${item.nama}</td>
-                <td>${teksJumlahAsli}</td>
-                <td>${formatRupiah(item.jumlahIDR)}</td>
-                <td><button class="btn-delete" onclick="hapusPengeluaran(${item.id})">Hapus</button></td>
-            `;
-            tbody.appendChild(tr);
-        });
-    }
-
-    async function simpanBulanIni() {
-        const confirmSave = confirm("Apakah Anda ingin menyimpan pendapatan bulan ini ke akumulasi Cloud?");
-        if (!confirmSave) return;
-
-        const kurs = parseAngka('kurs');
-        const gajiMYR = parseAngka('gaji');
-        const bonusMYR = parseAngka('bonus');
-        
-        const gajiIDR = gajiMYR * kurs;
-        const bonusIDR = bonusMYR * kurs;
-        const totalPendapatanIDR = gajiIDR + bonusIDR;
-
-        const totalPengeluaranIDR = listPengeluaran.reduce((sum, item) => sum + item.jumlahIDR, 0);
-        const totalPengeluaranBulanMYR = listPengeluaran.reduce((sum, item) => sum + item.jumlahMYR, 0);
-        const sisaSaldoIDR = totalPendapatanIDR - totalPengeluaranIDR;
-
-        akumulasiTabungan += sisaSaldoIDR;
-        akumulasiGajiIDR += gajiIDR;
-        akumulasiBonusIDR += bonusIDR;
-        akumulasiPengeluaranIDR += totalPengeluaranIDR;
-        akumulasiPengeluaranMYR += totalPengeluaranBulanMYR; 
-        
-        await simpanKeCloud();
-
-        alert('Data berhasil disimpan ke Cloud!');
-        
-        listPengeluaran = [];
-        document.getElementById('gaji').value = '';
-        document.getElementById('bonus').value = '';
-        hitungKeuangan();
-    }
-
-    async function resetDataPermanen() {
-        const konfirmasiPassword = prompt("PERINGATAN KERAS!\n\nJika Anda mereset, SEMUA DATA AKUMULASI (Tabungan, Gaji, Bonus, dan Pengeluaran IDR/MYR di Cloud) AKAN HILANG PERMANEN!\n\nMasukkan password Anda untuk melanjutkan:");
-        
-        if (konfirmasiPassword === passwordAktif) {
-            if (confirm('ANDA YAKIN? Data tidak bisa dikembalikan setelah direset.')) {
-                saldoAwalIDR = 0;
-                akumulasiTabungan = 0;
-                akumulasiGajiIDR = 0;
-                akumulasiBonusIDR = 0;
-                akumulasiPengeluaranIDR = 0;
-                akumulasiPengeluaranMYR = 0;
-                
-                document.getElementById('saldoAwal').value = '';
-                
-                await simpanKeCloud();
-                hitungKeuangan();
-                alert('Data cloud berhasil direset menjadi nol.');
+        async function simpanKeCloud() {
+            try {
+                const docRef = window.doc(window.db, "keuangan", "data_user");
+                await window.setDoc(docRef, {
+                    saldoAwal: saldoAwalIDR,
+                    tabungan: akumulasiTabungan,
+                    gaji: akumulasiGajiIDR,
+                    bonus: akumulasiBonusIDR,
+                    pengeluaran: akumulasiPengeluaranIDR,
+                    pengeluaranMYR: akumulasiPengeluaranMYR,
+                    riwayatPengeluaran: listRiwayatCloud,
+                    riwayatPemasukan: listRiwayatPemasukanCloud,
+                    passwordCustom: passwordAktif
+                }, { merge: true });
+            } catch (e) {
+                alert("Gagal menyimpan ke cloud: " + e.message);
             }
-        } else if (konfirmasiPassword !== null) {
-            alert('Password salah! Proses reset dibatalkan demi keamanan data Anda.');
         }
-    }
-</script>
 
+        function prosesLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            const err = document.getElementById('errorMsg');
+
+            if (u === USER_DEFAULT && p === passwordAktif) {
+                document.getElementById('loginPage').classList.add('hidden');
+                const appPage = document.getElementById('appPage');
+                appPage.classList.remove('hidden');
+                appPage.style.display = 'block';
+                onloadDataCloud();
+            } else {
+                err.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            const appPage = document.getElementById('appPage');
+            appPage.style.display = 'none';
+            appPage.classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        async function gantiPassword() {
+            const passwordLama = prompt("Masukkan Password Lama Anda:");
+            if (passwordLama === null) return;
+
+            if (passwordLama !== passwordAktif) {
+                alert("Password lama yang Anda masukkan salah!");
+                return;
+            }
+
+            const passwordBaru = prompt("Masukkan Password Baru:");
+            if (passwordBaru === null || passwordBaru.trim() === "") return;
+
+            const konfirmasiPasswordBaru = prompt("Konfirmasi Password Baru (ketik ulang):");
+            if (passwordBaru !== konfirmasiPasswordBaru) {
+                alert("Konfirmasi password baru tidak cocok.");
+                return;
+            }
+
+            passwordAktif = passwordBaru;
+            await simpanKeCloud();
+            alert("Password berhasil diubah dan disimpan secara aman ke Cloud!");
+        }
+
+        function tambahPengeluaran() {
+            const tanggal = document.getElementById('tanggalPengeluaran').value;
+            const nama = document.getElementById('namaPengeluaran').value;
+            const mataUang = document.getElementById('mataUang').value;
+            let jumlah = parseAngka('jumlahPengeluaran');
+            const kurs = parseAngka('kurs');
+
+            if (!nama || jumlah <= 0) {
+                alert('Form pengeluaran kosong atau belum lengkap.');
+                return;
+            }
+
+            let jumlahIDR = jumlah;
+            let jumlahMYR = 0;
+
+            if (mataUang === 'MYR') {
+                jumlahMYR = jumlah; 
+                jumlahIDR = jumlah * kurs;
+            }
+
+            listPengeluaran.push({ 
+                id: Date.now(), 
+                tanggal: tanggal, 
+                nama: nama, 
+                mataUang: mataUang,
+                jumlahAsli: jumlah,
+                jumlahIDR: jumlahIDR,
+                jumlahMYR: jumlahMYR 
+            });
+
+            document.getElementById('namaPengeluaran').value = '';
+            document.getElementById('jumlahPengeluaran').value = '';
+            hitungKeuangan();
+        }
+
+        function hapusPengeluaran(id) {
+            listPengeluaran = listPengeluaran.filter(item => item.id !== id);
+            hitungKeuangan();
+        }
+
+        async function hapusRiwayatCloud(id) {
+            if (!confirm("Yakin ingin menghapus item ini dari riwayat pengeluaran cloud?")) return;
+            listRiwayatCloud = listRiwayatCloud.filter(item => item.id !== id);
+            tampilkanRiwayatCloud();
+            await simpanKeCloud();
+        }
+
+        async function hapusRiwayatPemasukanCloud(id) {
+            if (!confirm("Yakin ingin menghapus riwayat pemasukan ini dari cloud?")) return;
+            listRiwayatPemasukanCloud = listRiwayatPemasukanCloud.filter(item => item.id !== id);
+            tampilkanRiwayatPemasukanCloud();
+            await simpanKeCloud();
+        }
+
+        function tampilkanRiwayatCloud() {
+            const tbody = document.getElementById('tabelRiwayatCloud');
+            tbody.innerHTML = '';
+
+            if (listRiwayatCloud.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #6b7280;">Belum ada riwayat pengeluaran tersimpan di cloud.</td></tr>`;
+                return;
+            }
+
+            listRiwayatCloud.forEach(item => {
+                const tr = document.createElement('tr');
+                let teksJumlahAsli = item.mataUang === 'MYR' ? formatRinggit(item.jumlahAsli) : formatRupiah(item.jumlahAsli);
+                tr.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${item.nama}</td>
+                    <td>${teksJumlahAsli}</td>
+                    <td>${formatRupiah(item.jumlahIDR)}</td>
+                    <td><button class="btn-delete" onclick="hapusRiwayatCloud(${item.id})">Hapus</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function tampilkanRiwayatPemasukanCloud() {
+            const tbody = document.getElementById('tabelRiwayatPemasukanCloud');
+            tbody.innerHTML = '';
+
+            if (listRiwayatPemasukanCloud.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #6b7280;">Belum ada riwayat pemasukan tersimpan di cloud.</td></tr>`;
+                return;
+            }
+
+            listRiwayatPemasukanCloud.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.waktuSimpan}</td>
+                    <td>Rp ${item.kurs.toLocaleString('id-ID')}</td>
+                    <td>${formatRinggit(item.gajiMYR)}</td>
+                    <td>${formatRinggit(item.bonusMYR)}</td>
+                    <td>${formatRupiah(item.totalPendapatanIDR)}</td>
+                    <td><button class="btn-delete" onclick="hapusRiwayatPemasukanCloud(${item.id})">Hapus</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function hitungKeuangan() {
+            saldoAwalIDR = parseAngka('saldoAwal');
+            const kurs = parseAngka('kurs');
+            const gajiMYR = parseAngka('gaji');
+            const bonusMYR = parseAngka('bonus');
+            
+            const gajiIDR = gajiMYR * kurs;
+            const bonusIDR = bonusMYR * kurs;
+            const totalPendapatanIDR = gajiIDR + bonusIDR;
+
+            const totalPengeluaranIDR = listPengeluaran.reduce((sum, item) => sum + item.jumlahIDR, 0);
+            const sisaSaldoIDR = totalPendapatanIDR - totalPengeluaranIDR;
+
+            document.getElementById('totalPendapatan').innerText = formatRupiah(totalPendapatanIDR);
+            document.getElementById('totalPengeluaran').innerText = formatRupiah(totalPengeluaranIDR);
+            document.getElementById('sisaSaldo').innerText = formatRupiah(sisaSaldoIDR);
+
+            const totalKeseluruhanTabungan = saldoAwalIDR + akumulasiTabungan;
+
+            document.getElementById('totalTabunganPermanen').innerText = formatRupiah(totalKeseluruhanTabungan);
+            document.getElementById('akumulasiGaji').innerText = formatRupiah(akumulasiGajiIDR);
+            document.getElementById('akumulasiBonus').innerText = formatRupiah(akumulasiBonusIDR);
+            document.getElementById('akumulasiPengeluaran').innerText = formatRupiah(akumulasiPengeluaranIDR);
+            document.getElementById('akumulasiPengeluaranMYR').innerText = formatRinggit(akumulasiPengeluaranMYR);
+
+            const boxSaldo = document.getElementById('boxSaldo');
+            if (sisaSaldoIDR < 0) {
+                boxSaldo.className = "summary-box danger";
+            } else {
+                boxSaldo.className = "summary-box success";
+            }
+
+            const tbody = document.getElementById('tabelPengeluaran');
+            tbody.innerHTML = '';
+
+            if (listPengeluaran.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #6b7280;">Tidak ada pengeluaran bulan ini (Aman).</td></tr>`;
+                return;
+            }
+
+            listPengeluaran.forEach(item => {
+                const tr = document.createElement('tr');
+                let teksJumlahAsli = item.mataUang === 'MYR' ? formatRinggit(item.jumlahAsli) : formatRupiah(item.jumlahAsli);
+                tr.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${item.nama}</td>
+                    <td>${teksJumlahAsli}</td>
+                    <td>${formatRupiah(item.jumlahIDR)}</td>
+                    <td><button class="btn-delete" onclick="hapusPengeluaran(${item.id})">Hapus</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function simpanBulanIni() {
+            const confirmSave = confirm("Apakah Anda ingin menyimpan pendapatan & kurs bulan ini ke riwayat cloud?");
+            if (!confirmSave) return;
+
+            const kurs = parseAngka('kurs');
+            const gajiMYR = parseAngka('gaji');
+            const bonusMYR = parseAngka('bonus');
+            
+            const gajiIDR = gajiMYR * kurs;
+            const bonusIDR = bonusMYR * kurs;
+            const totalPendapatanIDR = gajiIDR + bonusIDR;
+
+            const totalPengeluaranIDR = listPengeluaran.reduce((sum, item) => sum + item.jumlahIDR, 0);
+            const totalPengeluaranBulanMYR = listPengeluaran.reduce((sum, item) => sum + item.jumlahMYR, 0);
+            const sisaSaldoIDR = totalPendapatanIDR - totalPengeluaranIDR;
+
+            akumulasiTabungan += sisaSaldoIDR;
+            akumulasiGajiIDR += gajiIDR;
+            akumulasiBonusIDR += bonusIDR;
+            akumulasiPengeluaranIDR += totalPengeluaranIDR;
+            akumulasiPengeluaranMYR += totalPengeluaranBulanMYR; 
+
+            // Simpan riwayat pemasukan & kurs saat ini
+            const tanggalSimpan = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+            listRiwayatPemasukanCloud.push({
+                id: Date.now(),
+                waktuSimpan: tanggalSimpan,
+                kurs: kurs,
+                gajiMYR: gajiMYR,
+                bonusMYR: bonusMYR,
+                totalPendapatanIDR: totalPendapatanIDR
+            });
+
+            // Pindahkan daftar pengeluaran bulan ini ke riwayat permanen cloud
+            listRiwayatCloud.push(...listPengeluaran);
+            
+            await simpanKeCloud();
+
+            alert('Data berhasil disimpan ke Cloud!');
+            listPengeluaran = [];
+            document.getElementById('gaji').value = '';
+            document.getElementById('bonus').value = '';
+            hitungKeuangan();
+            tampilkanRiwayatCloud();
+            tampilkanRiwayatPemasukanCloud();
+        }
+
+        async function resetDataPermanen() {
+            const konfirmasiPassword = prompt("PERINGATAN KERAS!\n\nSemua data akumulasi & seluruh riwayat di Cloud akan direset permanen!\n\nMasukkan password Anda untuk melanjutkan:");
+            
+            if (konfirmasiPassword === passwordAktif) {
+                if (confirm('ANDA YAKIN? Data tidak bisa dikembalikan setelah direset.')) {
+                    saldoAwalIDR = 0;
+                    akumulasiTabungan = 0;
+                    akumulasiGajiIDR = 0;
+                    akumulasiBonusIDR = 0;
+                    akumulasiPengeluaranIDR = 0;
+                    akumulasiPengeluaranMYR = 0;
+                    listRiwayatCloud = [];
+                    listRiwayatPemasukanCloud = [];
+                    
+                    document.getElementById('saldoAwal').value = '';
+                    await simpanKeCloud();
+                    hitungKeuangan();
+                    tampilkanRiwayatCloud();
+                    tampilkanRiwayatPemasukanCloud();
+                    alert('Data cloud berhasil direset.');
+                }
+            } else if (konfirmasiPassword !== null) {
+                alert('Password salah! Proses reset dibatalkan.');
+            }
+        }
+    </script>
 </body>
 </html>

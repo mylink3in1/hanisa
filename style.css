@@ -1,0 +1,181 @@
+:root {
+    --primary-color: #4f46e5;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-color: #1f2937;
+}
+
+body {
+    /* Menggunakan gambar tema One Piece dari internet/lokal */
+    background-image: url('image1.jpg');
+    
+    /* Agar gambar menutupi seluruh layar dengan pas dan tidak berulang */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ANIMASI KEDIP & WARNA-WIRNI PADA JUDUL */
+@keyframes kedipTeks {
+    0% { opacity: 1; color: #ffffff; text-shadow: 0 0 10px #ff0000; }
+    50% { opacity: 0.5; color: #ffcc00; text-shadow: 0 0 20px #ff9900; }
+    100% { opacity: 1; color: #ffffff; text-shadow: 0 0 10px #ff0000; }
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    animation: kedipTeks 1.5s infinite;
+    font-weight: bold;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 10px;
+    color: #374151;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.summary-box {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.summary-box.success { border-left-color: var(--success-color); }
+.summary-box.danger { border-left-color: var(--danger-color); }
+.summary-box.info { border-left-color: #2563eb; background: #eff6ff; }
+.summary-box.warning { border-left-color: #d97706; background: #fffbeb; }
+.summary-box.purple { border-left-color: #8b5cf6; background: #f5f3ff; }
+
+.summary-box h3 {
+    margin: 0 0 5px 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.summary-box p {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 0.95rem;
+}
+
+th {
+    background-color: #f9fafb;
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    width: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: auto;
+}
+
+.login-container .card {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.error-msg {
+    color: var(--danger-color);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
